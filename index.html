@@ -492,8 +492,8 @@ async function transferFaceBlendShapes(){
   updateTransferControls();
  }catch(e){
   if(targetSnapshot&&state.target){state.target.json=targetSnapshot;state.target.bin=targetBinSnapshot;state.target.transferred=false;}
-  $('transferStatus').className='status err';$('transferStatus').textContent='Face transfer failed: '+e.message;
-  $('status').className='status err';$('status').textContent='Face transfer failed: '+e.message;
+  $('transferStatus').className='status err';$('transferStatus').textContent='Transfer error: '+e.message;
+  $('status').className='status err';$('status').textContent='Transfer error: '+e.message;
  }finally{
   btn.textContent=originalButtonText;
   updateTransferControls();
