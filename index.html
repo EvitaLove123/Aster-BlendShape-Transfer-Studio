@@ -433,7 +433,7 @@ async function transferFaceBlendShapes(){
  
   }
   const mappingCoverage=totalVertices?matchedVertices/totalVertices*100:0;
-  if(!directTopology&&mappingCoverage<settings.minCoverage)throw Error('Surface correspondence coverage is only '+mappingCoverage.toFixed(1)+'%. Required: '+settings.minCoverage+'%. Adjust source rotation or match radius, verify that the selected meshes are matching face surfaces, then retry.');
+  // Low correspondence coverage is no longer a hard stop. Unmatched vertices keep zero displacement; inspect the copied expression before export.
   const morphScale=directTopology?1:dstBounds.uniformScale/srcBounds.uniformScale;
   const selected=(source.selectedGroups||[]).map(i=>({index:i,group:source.data.groups[i]})).filter(x=>x.group);
   if(!selected.length)throw Error('Select at least one facial BlendShape Group.');
@@ -518,7 +518,7 @@ async function transferFaceBlendShapes(){
   dstMesh.extras.targetNames=names;
   target.transferred=true;
   $('transferStatus').className='status ok';
-  $('transferStatus').textContent='Created '+added.length+' facial Morph Target(s). '+(directTopology?'Exact vertex topology mapping.':'Cross-topology surface mapping coverage: '+mappingCoverage.toFixed(1)+'%.')+' Expression strength: '+settings.strength.toFixed(2)+'×; mouth strength: '+settings.mouthStrength.toFixed(2)+'× for mouth/vowel groups. Inspect every expression before export.';
+  $('transferStatus').textContent='Created '+added.length+' facial Morph Target(s). '+(directTopology?'Exact vertex topology mapping.':'Cross-topology surface mapping coverage: '+mappingCoverage.toFixed(1)+'% (unmatched vertices remain unchanged).')+' Expression strength: '+settings.strength.toFixed(2)+'×; mouth strength: '+settings.mouthStrength.toFixed(2)+'× for mouth/vowel groups. Inspect every expression before export.';
   $('status').className='status ok';
   $('status').textContent='Face BlendShape transfer completed. Export Model B to save the new VRM 0.x file.';
   updateTransferControls();
