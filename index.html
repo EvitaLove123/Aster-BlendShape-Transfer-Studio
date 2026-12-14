@@ -158,7 +158,7 @@ async function copySelectedMorphTargets(){
  const synthetic=state.selectedMorphTargets.map(i=>({name:String(names[i]||('MorphTarget_'+i)),presetName:'unknown',isBinary:false,binds:[{mesh:sourceMeshIndex,index:i,weight:100}],materialValues:[]}));
  const start=originalGroups.length;source.data.groups=originalGroups.concat(synthetic);source.selectedGroups=synthetic.map((_,i)=>start+i);
  $('morphCopyStatus').className='status';$('morphCopyStatus').textContent='Copying selected morph targets…';
- try{await transferFaceBlendShapes();$('morphCopyStatus').className='status ok';$('morphCopyStatus').textContent='Morph Target copy finished. Export Model B to save the changes.';}
+ try{await transferFaceBlendShapes();if(state.target?.transferred){$('morphCopyStatus').className='status ok';$('morphCopyStatus').textContent='Morph Target copy finished. Export Model B to save the changes.';}else{$('morphCopyStatus').className='status err';$('morphCopyStatus').textContent=$('transferStatus').textContent||'Morph Target copy could not complete.';}}
  finally{source.data.groups=originalGroups;source.selectedGroups=originalSelection;renderFaceGroups();updateTransferControls();updateMorphCopyControls();}
 }
 function updateMeshSelectionStatus(){
